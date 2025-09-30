@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Bell, DollarSign, Users, Archive, AlertCircle } from "lucide-react"; // Importation des icônes nécessaires
 
 function Accueil() {
-  const [activeForm, setActiveForm] = useState(null); // null | "contribution" | "anomalie"
+  const [activeForm, setActiveForm] = useState(null); // null | "contribution" | "anomalie" | "retrait" | "tirage"
   const [contributions, setContributions] = useState([]); // État pour stocker les contributions
 
   const handleContributionSubmit = (event) => {
@@ -13,7 +13,28 @@ function Accueil() {
     const date = formData.get("date");
 
     setContributions([...contributions, { montant, modePaiement, date }]);
-    setActiveForm(null); // Réinitialiser le formulaire après soumission
+    setActiveForm(null);
+  };
+
+  const handleRetraitSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    const montant = formData.get("montantRetrait");
+    const unite = formData.get("uniteRetrait");
+    const beneficiaire = formData.get("beneficiaire");
+
+    alert(`Demande de retrait envoyée : ${montant} ${unite} pour ${beneficiaire}`);
+    setActiveForm(null);
+  };
+
+  const handleTirageSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    const tirage = formData.get("tirage");
+    const participant = formData.get("participant");
+
+    alert(`Participation enregistrée pour ${participant} au ${tirage}`);
+    setActiveForm(null);
   };
 
   return (
@@ -57,11 +78,21 @@ function Accueil() {
           </li>
           <li>
             <button
-              onClick={() => setActiveForm(null)} // Afficher l'historique
+              onClick={() => setActiveForm(null)}
               className="flex items-center w-full bg-blue-600 text-white py-2 px-3 rounded-lg hover:bg-blue-700 transition"
             >
               <Archive className="mr-2" />
               Consulter Historique Contribution
+            </button>
+          </li>
+
+          <li>
+            <button
+              onClick={() => setActiveForm("retrait")}
+              className="flex items-center w-full bg-blue-600 text-white py-2 px-3 rounded-lg hover:bg-blue-700 transition"
+            >
+              <DollarSign className="mr-2" />
+              Demander Retrait
             </button>
           </li>
         </ul>
@@ -122,6 +153,78 @@ function Accueil() {
             </div>
           )}
 
+          {/* ✅ Formulaire de tirage */}
+          {activeForm === "tirage" && (
+            <div className="bg-gray-50 p-6 rounded-lg shadow-lg">
+              <h2 className="text-xl font-bold mb-4">Participer au Tirage</h2>
+              <form className="space-y-4" onSubmit={handleTirageSubmit}>
+                <div>
+                  <label className="block font-semibold">Tirage</label>
+                  <select name="tirage" className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <option value="">-- Sélectionnez un tirage --</option>
+                    <option value="Tirage 1">Tirage 1</option>
+                    <option value="Tirage 2">Tirage 2</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold">Participant</label>
+                  <input
+                    name="participant"
+                    type="text"
+                    placeholder="Nom ou numéro du participant"
+                    className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                </div>
+                <button className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition">
+                  Participer
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* ✅ Formulaire de retrait */}
+          {activeForm === "retrait" && (
+            <div className="bg-gray-50 p-6 rounded-lg shadow-lg">
+              <h2 className="text-xl font-bold mb-4">Demander un Retrait</h2>
+              <form className="space-y-4" onSubmit={handleRetraitSubmit}>
+                <div>
+                  <label className="block font-semibold">Montant</label>
+                  <input
+                    name="montantRetrait"
+                    type="number"
+                    placeholder="Entrez le montant à retirer"
+                    className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold">Unité</label>
+                  <select name="uniteRetrait" className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="FCFA">FCFA (₣)</option>
+                    <option value="Euro">Euro (€)</option>
+                    <option value="Dollar">Dollar ($)</option>
+                    <option value="Livre">Livre Sterling (£)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-semibold">Bénéficiaire</label>
+                  <input
+                    name="beneficiaire"
+                    type="text"
+                    placeholder="Numéro ou nom du bénéficiaire"
+                    className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                  />
+                </div>
+                <button className="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 transition">
+                  Envoyer Demande
+                </button>
+              </form>
+            </div>
+          )}
+
           {/* ✅ Formulaire d'anomalie */}
           {activeForm === "anomalie" && (
             <div className="bg-gray-50 p-6 rounded-lg shadow-lg">
@@ -176,7 +279,7 @@ function Accueil() {
             <div className="bg-gray-100 p-6 rounded-lg shadow-lg">
               <h2 className="text-xl font-bold mb-4">Votre Dashboard</h2>
               <p>
-                C'est ici que vous pouvez gérer vos contributions et participer à la tontine.
+                C'est ici que vous pouvez gérer vos contributions, participer aux tirages, demander un retrait et signaler des anomalies.
               </p>
             </div>
           )}

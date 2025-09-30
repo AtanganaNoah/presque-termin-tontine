@@ -5,6 +5,7 @@ import { FaFacebook, FaInstagram, FaTwitter, FaWhatsapp, FaGoogle } from "react-
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react"; // Import de l'icône flèche
 
+
 function Connexion() {
   const [nom, setNom] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
@@ -50,8 +51,8 @@ function Connexion() {
           />
         </div>
 
-        <button
-          type="submit"
+        <button onClick={handleSubmit}
+          type="type"
           className="w-full bg-gradient-to-r from-blue-500 to-green-500 text-white py-3 rounded-lg hover:bg-gradient-to-l from-blue-600 to-green-600 shadow-md transition transform hover:-translate-y-1"
         >
           Se connecter

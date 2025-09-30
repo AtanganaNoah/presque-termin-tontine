@@ -65,8 +65,8 @@ function ForgetPassword() {
           />
         </div>
 
-        <button
-          type="submit"
+        <button onClick={handleSubmit}
+          type="type"
           className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 shadow-md transition transform hover:-translate-y-1"
         >
           Valider
